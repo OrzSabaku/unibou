@@ -13,6 +13,10 @@ int main() {
   vector<int> A(N);
   rep(i, N) { cin >> A[i]; }
 
+  // なんとなくソートとユニークはニコイチだと思ってきたから
+  // なんとなく書いたんだけど，これユニークだけで成立しない？
+  // ↑
+  // 成立しなかった
   ranges::sort(A);
   auto ret = ranges::unique(A);
   A.erase(all(ret));
