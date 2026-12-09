@@ -16,13 +16,9 @@ int main() {
   stat = x = y = 0;
 
   for (auto &record : A) {
+    long long dt = record[0] - stat;
     long long l1 = abs(record[1] - x) + abs(record[2] - y);
-    if (l1 > record[0] - stat) {
-      cout << "No" << endl;
-      return 0;
-    }
-    long long turn = record[0] - stat - l1;
-    if (turn % 2 != 0) {
+    if (l1 > dt || (dt - l1) % 2 != 0) {
       cout << "No" << endl;
       return 0;
     }
