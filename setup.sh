@@ -1,5 +1,6 @@
 #!/usr/bin/env zsh
 set -euo pipefail
+setopt extended_glob
 
 if (($# != 2)) || [[ $1 != [0-9](#c3) || $2 != [a-z] ]]; then
   # -u2はstderrに流すの意
