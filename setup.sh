@@ -1,6 +1,12 @@
 #!/usr/bin/env zsh
 set -euo pipefail
 
+if (($# != 2)) || [[ $1 != [0-9]{3} || $2 != [a-z] ]]; then
+  print -u2 "Usage: $0 <contest-number> <last-problem>"
+  print -u2 "Example: $0 498 g"
+  exit 1
+fi
+
 number="$1"
 start=a
 end="$2"
