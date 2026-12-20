@@ -1,17 +1,15 @@
 #!/usr/bin/env zsh
 set -euo pipefail
 
-N=$1
+number="$1"
 start=a
-end=$2
+end="$2"
+problem="abc${number}"
 
-mkdir -p -- $N/{$start..$end}
-
-cd "$N"
-
-problem="abc${N}"
-for d in *(/); do
-  cd "$d"
-  oj d https://atcoder.jp/contests/"${problem}"/tasks/"${problem}"_"${d}"
-  cd -
+for d in {$start..$end}; do
+  mkdir -p -- "$number/$d"
+  (
+    cd "$number/$d"
+    oj d https://atcoder.jp/contests/"${problem}"/tasks/"${problem}"_"${d}"
+  )
 done
