@@ -3,8 +3,9 @@ set -euo pipefail
 setopt extended_glob
 
 if (($# != 2)) || [[ $1 != [0-9](#c3) || $2 != [a-z] ]]; then
-  print -u2 "Usage: $0 <contest-number> <last-problem>"
-  print -u2 "Example: $0 498 g"
+  # -u2はstderrに流すの意
+  print -u2 -- "Usage: $0 <contest-number> <last-problem>"
+  print -u2 -- "Example: $0 498 g"
   exit 1
 fi
 
