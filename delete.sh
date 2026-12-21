@@ -8,4 +8,6 @@ for file in ./**/*.out; do
   fi
 done
 
-git rm $target
+if (( ${#target[@]} > 0 )); then
+  git rm $target
+fi
