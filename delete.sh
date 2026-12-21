@@ -8,6 +8,8 @@ for file in ./**/*.out; do
   fi
 done
 
-if (( ${#target[@]} > 0 )); then
+if (( ${#target} > 0 )); then
   git rm $target
+else
+  print -u2 "There are not targets"
 fi
