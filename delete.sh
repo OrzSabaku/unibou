@@ -2,7 +2,9 @@
 set -euo pipefail
 
 target=()
-for file in ./**/*.out; do
+# パターンに一致するファイルがないときに
+# エラーを出さずに何も返さないを返す
+for file in ./**/*.out(N); do
   if [[ $(file -b "$file") =~ ELF ]]; then
     target+=("$file")
   fi
