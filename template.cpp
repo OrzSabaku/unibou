@@ -2,7 +2,7 @@
 using namespace std;
 #define rep(i, n) for (int i = 0; i < (n); i++)
 #define all(ary) (ary).begin(), (ary).end()
-#define ll long long
+typedef long long ll;
 
 int main() {
   ios::sync_with_stdio(false);
