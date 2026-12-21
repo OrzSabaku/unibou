@@ -3,7 +3,7 @@ set -euo pipefail
 
 target=()
 for file in ./**/*.out; do
-  if [[ $(file "$file") =~ ELF ]]; then
+  if [[ $(file -b "$file") =~ ELF ]]; then
     target+=("$file")
   fi
 done
