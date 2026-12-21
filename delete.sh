@@ -11,7 +11,7 @@ for file in ./**/*.out(N); do
 done
 
 if (( ${#target} > 0 )); then
-  git rm $target
+  rm -- $target
 else
-  print -u2 "There are not targets"
+  print -u2 -- "There are not targets"
 fi
