@@ -10,8 +10,9 @@ for file in ./**/*.out(N); do
   fi
 done
 
-if (( ${#target} > 0 )); then
-  rm -- $target
-else
+if (( ${#target} == 0 )); then
   print -u2 -- "There are not targets"
+  exit 0
 fi
+
+rm -- $target
