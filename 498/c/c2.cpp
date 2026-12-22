@@ -17,7 +17,7 @@ int main() {
   ranges::sort(R);
 
   auto f = [](const vector<int> &a, int x) {
-    return ranges::upper_bound(all(a), x) - a.begin();
+    return ranges::upper_bound(a, x) - a.begin();
   };
 
   rep(i, Q) {
